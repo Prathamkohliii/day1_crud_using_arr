@@ -1,0 +1,15 @@
+# Node
+node_modules/
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+#txt
+*.txt

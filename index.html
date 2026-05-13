@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD App</title>
+</head>
+<body>
+    <h2>CRUD Using Array</h2>
+
+    <input type="text" id="inputdata" placeholder="Enter value">
+    <button onclick="addData()">Add</button>
+    <ul id="list"></ul>
+<script>
+
+async function addData() {
+    const value =document.getElementById("inputdata").value;
+    await fetch("/add", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ value })
+    });
+    document.getElementById("inputdata").value="";
+    loadData();
+}
+
+async function loadData() {
+
+    const response =await fetch("/data");
+    const data =await response.json();
+
+    const list =document.getElementById("list");
+    list.innerHTML = "";
+    data.forEach((item, index) => {
+        const li =
+        document.createElement("li");
+        li.innerHTML = `
+        <p>${item}</p>
+        <button onclick="updateData(${index})">
+            Update
+        </button>
+        <button onclick="deleteData(${index})">
+            Delete
+        </button>
+        `;
+        list.appendChild(li);
+    });
+}
+
+async function updateData(index) {
+
+    const newValue =
+    prompt("Enter new value");
+    await fetch(`/update/${index}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            value: newValue
+        })
+    });
+    loadData();
+}
+
+async function deleteData(index) {
+    await fetch(`/delete/${index}`, {
+        method: "DELETE"
+    });
+    loadData();
+}
+loadData();
+</script>
+</body>
+</html>
